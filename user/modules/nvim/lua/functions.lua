@@ -20,6 +20,7 @@ local M = {
   compile = function(self, opts)
     local mode = self.get_viewport_mode()
     vim.cmd(mode .. " term " .. opts.args)
+    vim.cmd("startinsert")
   end,
 
   ---Aling sign on selected lines
