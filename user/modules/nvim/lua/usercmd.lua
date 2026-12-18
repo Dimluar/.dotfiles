@@ -16,21 +16,27 @@ vim.api.nvim_create_user_command(
     desc = "Align instances of a given sign in each line to the same col value",
     range = true,
     nargs = 1,
-  }
-)
+  })
 
 vim.api.nvim_create_user_command(
   "Split",
   function() u:split() end,
   {
     desc = "Splits buffer to best position (vertical or horizontal) automatically"
-  }
-)
+  })
 
 vim.api.nvim_create_user_command(
   "Terminal",
   function() u:terminal() end,
   {
     desc = "Splits terminal to best position (vertical or horizontal) automatically"
-  }
-)
+  })
+
+vim.api.nvim_create_user_command(
+  "Help",
+  function(opts) u:help(opts) end,
+  {
+    desc = "Execute command and show output on split terminal",
+    nargs = 1,
+    complete = "help",
+  })

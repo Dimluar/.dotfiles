@@ -14,6 +14,7 @@ map("x", "<leader>p", "\"_dP", "Paste without changing clipboard")
 
 map("n", "<leader>ff", ":find ", "Find file")
 map("n", "<leader>ft", ":grep ", "Find text")
+map("n", "<leader>fh", ":Help ", "Find help")
 
 map("v", "<", "<gv", "Stay on visual mode after indent left")
 map("v", ">", ">gv", "Stay on visual mode after indent right")
@@ -42,8 +43,9 @@ map("n", "<A-j>", "<C-w>J", "Move to down split")
 map("n", "<A-l>", "<C-w>L", "Move to right split")
 map("n", "<A-k>", "<C-w>K", "Move to up split")
 
-map("n", "<leader>cs", "<cmd>Split<cr>", "Split")
-map("n", "<leader>ct", "<cmd>Terminal<cr>", "Terminal")
 map("n", "<leader>cc", ":Compile ", "Compile")
 map("v", "<leader>c=", ":Align =<cr>", "Align to =")
 map("v", "<leader>ca", ":Align ", "Align")
+
+map("n", "<leader>sb", "<cmd>Split<cr>", "Split buffer")
+map("n", "<leader>st", "<cmd>Terminal<cr>", "Split terminal")

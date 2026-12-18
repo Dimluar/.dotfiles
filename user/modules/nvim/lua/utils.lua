@@ -63,4 +63,12 @@ M.terminal = function(self)
   vim.cmd("startinsert")
 end
 
+---Opens help with split following it's viewport mode
+---@param self table
+---@param opts table
+M.help = function (self, opts)
+    local mode = self.get_viewport_mode()
+    vim.cmd(mode .. " help " .. opts.args)
+end
+
 return M
