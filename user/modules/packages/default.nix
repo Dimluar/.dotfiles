@@ -9,5 +9,7 @@
     zathura
     telegram-desktop
     tree
+    python3
+    pyright
   ];
 }

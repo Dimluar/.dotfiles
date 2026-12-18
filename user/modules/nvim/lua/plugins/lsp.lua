@@ -32,7 +32,9 @@ vim.diagnostic.config({
 -- Enabled languages
 local languages = {
   "lua_ls",
-  "ccls"
+  "ccls",
+  "pyright",
+  "black"
 }
 
 vim.lsp.enable(languages)
