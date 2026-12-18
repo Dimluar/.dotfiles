@@ -6,7 +6,7 @@
 
   font-family: "CaskaydiaCove Nerd Font Propo";
   font-weight: bold;
-  font-size: 15px;
+  font-size: 16px;
 
   min-height: 0;
   padding: 0;
@@ -14,12 +14,12 @@
 }
 
 window#waybar {
-  background: transparent;
+  background: @base;
 }
 
 tooltip {
   background: @base;
-  border: 1px solid @surface2;
+  border: 2px solid @surface2;
   border-radius: 12px;
 }
 
@@ -28,51 +28,48 @@ tooltip label {
   padding: 6px;
 }
 
+#custom-icon {
+  color: @blue;
+  padding: 0 16px;
+  margin: 8px 0;
+  margin-left: 10px;
+  border-left: 2px solid @surface2;
+  border-right: 1px solid @surface2;
+}
+
 #workspaces {
-  background-color: @base;
-  padding: 5px 3px;
-  margin: 0 0 0 12px;
-  border-radius: 18px;
-  border: 1px solid @surface0;
+  padding: 0 8px;
+  margin: 8px 0;
   color: @text;
+  border-left: 1px solid @surface2;
+  border-right: 2px solid @surface2;
 }
 
 #workspaces button {
-  padding: 0 6px;
+  padding: 0 8px;
   margin: 0 3px;
-  border-radius: 50px;
-  color: @base;
-  background-color: @surface1;
-  min-width: 20px;
+  color: @text;
+  min-width: 10px;
+  border-bottom: 2px solid @surface2;
   transition: all 0.3s ease-in-out;
 }
 
 #workspaces button.empty {
-  background-color: @surface0
+  border-bottom: 0;
 }
 
 #workspaces button.active {
-  background-color: @mauve;
-  color: @base;
-  min-width: 35px;
-  transition: all 0.3s ease-in-out;
+  border-bottom: 2px solid @mauve;
 }
 
 #workspaces button:hover {
-  background: @lavender;
-  color: @base;
-  border-radius: 16px;
-  min-width: 35px;
-  background-size: 400% 400%;
+  background: @base;
+  box-shadow: none;
+  border-bottom: 2px solid @blue;
 }
 
 #workspaces button.urgent {
-  background: @red;
-  color: @base;
-  border-radius: 16px;
-  min-width: 35px;
-  background-size: 400% 400%;
-  transition: all 0.3s ease-in-out;
+  border-bottom: 2px solid @red;
 }
 
 #clock,
@@ -80,19 +77,20 @@ tooltip label {
 #network,
 #battery,
 #custom-notification {
-  background-color: @base;
-  padding: 0 15px 0 15px;
-  margin: 0 0 0 10px;
-  border-radius: 50px;
-  border: 1px solid @surface0;
+  padding: 0 16px;
+  margin: 8px 0;
+  border-left: 1px solid @surface2;
+  border-right: 1px solid @surface2;
 }
 
 #clock {
   color: @mauve;
+  border: 0;
 }
 
 #pulseaudio {
   color: @yellow;
+  border-left: 2px solid @surface2;
 }
 
 #network {
@@ -106,4 +104,5 @@ tooltip label {
 #custom-notification {
   color: @mauve;
   margin-right: 10px;
+  border-right: 2px solid @surface2;
 }
