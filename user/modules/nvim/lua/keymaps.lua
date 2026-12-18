@@ -1,29 +1,46 @@
-vim.keymap.set({ "i", "v" }, "fj", "<Esc>", { desc = "Exit from insert mode" })
-vim.keymap.set("t", "<Esc>", "<C-\\><C-n>", { desc = "Exit from terminal mode" })
-vim.keymap.set("t", "fj", "<C-\\><C-n>", { desc = "Exit from terminal mode" })
+local map = require("utils").map
 
-vim.keymap.set("v", "<", "<gv", { desc = "Indent left conserving selection" })
-vim.keymap.set("v", ">", ">gv", { desc = "Indent right conserving selection" })
+map("i", "fj", "<Esc>", "Exit from insert mode")
+map("t", "<Esc>", "<C-\\><C-n>", "Exit from terminal mode")
+map("t", "fj", "<C-\\><C-n>", "Exit from terminal mode")
 
-vim.keymap.set("n", "<C-d>", "<C-d>zz", { desc = "Scroll half-buffer down and center cursor" })
-vim.keymap.set("n", "<C-u>", "<C-u>zz", { desc = "Scroll half-buffer up and center cursor" })
+map("n", "<leader>w", "<cmd>w<cr>", "Write file")
+map("n", "<leader>q", "<cmd>q<cr>", "Quit")
 
-vim.keymap.set("n", "n", "nzzzv", { desc = "Search next string and center cursor" })
-vim.keymap.set("n", "N", "Nzzzv", { desc = "Search previous string and center cursor" })
+map("n", "<leader>e", "<cmd>Lexplore<cr>", "Toggle file explorer")
 
-vim.keymap.set("n", "<leader>s", "<cmd>w<cr>", { desc = "Save" })
-vim.keymap.set("n", "<leader>q", "<cmd>q<cr>", { desc = "Exit" })
+map("n", "Y", "y$", "Yank to end of line")
+map("x", "<leader>p", "\"_dP", "Paste without changing clipboard")
 
-vim.keymap.set("n", "-", "<cmd>Ex<cr>", { desc = "Open file tree" })
+map("n", "<leader>ff", ":find ", "Find file")
+map("n", "<leader>ft", ":grep ", "Find text")
 
-vim.keymap.set("n", "<C-h>", "<C-w>h", { desc = "Change focus right" })
-vim.keymap.set("n", "<C-j>", "<C-w>j", { desc = "Change focus down" })
-vim.keymap.set("n", "<C-k>", "<C-w>k", { desc = "Change focus up" })
-vim.keymap.set("n", "<C-l>", "<C-w>l", { desc = "Change focus left" })
+map("v", "<", "<gv", "Stay on visual mode after indent left")
+map("v", ">", ">gv", "Stay on visual mode after indent right")
 
--- User commands
-vim.keymap.set("n", "<leader>cs", "<cmd>Split<cr>", { desc = "Split" })
-vim.keymap.set("n", "<leader>ct", "<cmd>Terminal<cr>", { desc = "Terminal" })
-vim.keymap.set("n", "<leader>cc", ":Compile ", { desc = "Compile" })
-vim.keymap.set("v", "<leader>c=", ":Align =<cr>", { desc = "Align to =" })
-vim.keymap.set("v", "<leader>ca", ":Align ", { desc = "Align" })
+map("n", "<C-u>", "<C-u>zz", "Center screen after scrolling up")
+map("n", "<C-d>", "<C-d>zz", "Center screen after scrolling down")
+
+map("n", "n", "nzz", "Center screen after forward search")
+map("n", "N", "Nzz", "Center screen after reverse search")
+
+map("n", "<leader>lo", vim.diagnostic.open_float, "Open diagnostic on float window")
+map("n", "<leader>lf", vim.lsp.buf.format, "Format current buffer")
+
+map("n", "<leader>sh", "<cmd>split<cr>", "Horizontal split")
+map("n", "<leader>sv", "<cmd>vsplit<cr>", "Vertical split")
+
+map("n", "<C-h>", "<C-w>h", "Change focus to left split")
+map("n", "<C-j>", "<C-w>j", "Change focus to down split")
+map("n", "<C-l>", "<C-w>l", "Change focus to right split")
+map("n", "<C-k>", "<C-w>k", "Change focus to up split")
+
+map("n", "<A-Left>", "<cmd>vertical resize -2<cr>", "Decrease buffer width")
+map("n", "<A-Down>", "<cmd>resize -2<cr>", "Decrease buffer height")
+map("n", "<A-Up>", "<cmd>resize +2<cr>", "Increase buffer height")
+map("n", "<A-Right>", "<cmd>vertical resize +2<cr>", "Increase buffer width")
+
+map("n", "<A-h>", "<C-w>H", "Move to left split")
+map("n", "<A-j>", "<C-w>J", "Move to down split")
+map("n", "<A-l>", "<C-w>L", "Move to right split")
+map("n", "<A-k>", "<C-w>K", "Move to up split")

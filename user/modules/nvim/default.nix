@@ -1,10 +1,12 @@
 { pkgs, lib, ... }: {
   home.packages = with pkgs; [
-    lazygit
     ripgrep
     tree-sitter
+    gcc
     lua-language-server
-    ccls
+    clang-tools
+    pyright
+    ruff
   ];
 
   programs.neovim = {
@@ -17,10 +19,10 @@
     initLua = lib.mkMerge [
       ""
       "require(\"options\")"
-      "require(\"autocmd\")"
       "require(\"keymaps\")"
-      "require(\"plugins\")"
-      "require(\"commands\")"
+      "require(\"autocmd\")"
+      "require(\"ui\")"
+      "require(\"lsp\")"
       ""
     ];
   };

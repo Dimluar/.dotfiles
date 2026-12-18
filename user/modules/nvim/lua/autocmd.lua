@@ -1,12 +1,14 @@
--- Make background transparent
 vim.api.nvim_create_autocmd("ColorScheme", {
-  desc = "Turn on bg transparency",
-  callback = function ()
+  desc = "Turn on transparency after changing colorscheme",
+  callback = function()
     local groups = {
-      'Normal',
-      'NormalNC',
-      'NormalFloat',
-      'FloatBorder',
+      "Normal",
+      "NormalNC",
+      "NormalFloat",
+      "FloatBorder",
+      "Pmenu",
+      "PmenuBorder",
+      "PmenuKind",
     }
     for _, group in ipairs(groups) do
       vim.api.nvim_set_hl(0, group, { bg = "NONE", ctermbg = "NONE" })
@@ -14,17 +16,15 @@ vim.api.nvim_create_autocmd("ColorScheme", {
   end
 })
 
--- Highlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
-  desc = "Highlight when yanking text",
-  callback = function ()
+  desc = "Highlight text while yanking",
+  callback = function()
     vim.hl.on_yank()
   end
 })
 
--- Scrolloff on EOF
 vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI", "BufEnter" }, {
-  desc = "Mantain scrolloff even on the end of a file",
+  desc = "User scrolloff even on end of file",
   group = vim.api.nvim_create_augroup("ScrollOffEOF", {}),
   callback = function()
     local win_h = vim.api.nvim_win_get_height(0)
