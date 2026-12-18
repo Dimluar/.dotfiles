@@ -21,6 +21,7 @@
       "require(\"options\")"
       "require(\"keymaps\")"
       "require(\"autocmd\")"
+      "require(\"usercmd\")"
       "require(\"ui\")"
       "require(\"lsp\")"
       ""
