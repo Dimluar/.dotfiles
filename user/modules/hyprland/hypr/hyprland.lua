@@ -13,20 +13,20 @@ local browser  = "librewolf"
 
 -- Autostart
 hl.on("hyprland.start", function()
-  hl.exec_cmd("waybar & awww-daemon & swaync &")
-  hl.exec_cmd("hyprctl setcursor 'Catppuccin Mocha Mauve' 24")
+hl.exec_cmd("waybar & awww-daemon & swaync &")
+hl.exec_cmd("hyprctl setcursor 'Catppuccin Mocha Mauve' 24")
 end)
 
 -- UI config
 hl.config({
   general = {
-    gaps_in     = 5,
-    gaps_out    = 15,
+    gaps_in     = 4,
+    gaps_out    = 8,
     border_size = 2,
 
     col = {
       active_border   = { colors = { "rgba(cba6f7ff)", "rgba(b4befeff)" }, angle = 45 },
-      inactive_border = "rgba(313244ff)",
+      inactive_border = "rgba(6c7086ff)",
     },
 
     resize_on_border = true,
@@ -35,7 +35,7 @@ hl.config({
   },
 
   decoration = {
-    rounding         = 10,
+    rounding         = 0,
     rounding_power   = 2,
 
     active_opacity   = 1.0,
