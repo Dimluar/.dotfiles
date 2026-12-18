@@ -43,6 +43,7 @@ vim.opt.syntax = "enable"
 vim.opt.termguicolors = true
 
 vim.opt.wildmenu = true
+vim.opt.wildmode = "noselect:lastused,full"
 vim.opt.wildoptions = "pum,fuzzy"
 vim.opt.complete:append("o")
 vim.opt.completeopt = "menuone,noselect,fuzzy"
