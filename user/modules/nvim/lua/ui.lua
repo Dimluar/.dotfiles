@@ -16,8 +16,28 @@ _G.git = function()
     branch = vim.fn.system("git branch --show-current 2>/dev/null | tr -d '\n'")
     prev = now
   end
+
+  local path = vim.fn.expand("%")
+  local diff = ""
+  if path ~= "" then
+    diff = vim.fn.system("git diff --numstat -- " .. path)
+  end
+
+  if diff ~= "" then
+    local plus, minus = diff:match("(%d+)%s+(%d+)")
+
+    diff = " "
+    if tonumber(plus) > 0 then
+      diff = diff .. string.format("+%d ", plus)
+    end
+    if tonumber(minus) > 0 then
+      diff = diff .. string.format("-%d ", minus)
+    end
+    diff = diff .. ""
+  end
+
   if branch ~= "" then
-    return "  " .. branch .. " "
+    return "  " .. branch .. " " .. diff
   end
   return ""
 end
