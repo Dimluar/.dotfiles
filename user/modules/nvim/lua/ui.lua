@@ -17,6 +17,10 @@ _G.git = function()
     prev = now
   end
 
+  if branch == "" then
+    return ""
+  end
+
   local path = vim.fn.expand("%")
   local diff = ""
   if path ~= "" then
@@ -24,22 +28,21 @@ _G.git = function()
   end
 
   if diff ~= "" then
-    local plus, minus = diff:match("(%d+)%s+(%d+)")
+    local add, rem = diff:match("(%d+)%s+(%d+)")
 
-    diff = " "
-    if tonumber(plus) > 0 then
-      diff = diff .. string.format("+%d ", plus)
+    diff = ""
+    if add and rem then
+      if tonumber(add) > 0 then
+        diff = diff .. string.format(" +%d", add)
+      end
+      if tonumber(rem) > 0 then
+        diff = diff .. string.format(" -%d", rem)
+      end
+      diff = diff .. " "
     end
-    if tonumber(minus) > 0 then
-      diff = diff .. string.format("-%d ", minus)
-    end
-    diff = diff .. ""
   end
 
-  if branch ~= "" then
-    return "  " .. branch .. " " .. diff
-  end
-  return ""
+  return "  " .. branch .. " " .. diff
 end
 
 _G.file_type = function()
