@@ -1,13 +1,7 @@
-vim.pack.add({
-  {
-    src = "https://github.com/neovim/nvim-lspconfig",
-    name = "lspconfig",
-  },
-  {
-    src = "https://github.com/nvim-treesitter/nvim-treesitter",
-    name = "treesitter",
-  },
-})
+local u = require("utils")
+
+u.pack_add("neovim/nvim-lspconfig", "lspconfig")
+u.pack_add("nvim-treesitter/nvim-treesitter", "treesitter")
 
 vim.lsp.config("lua_ls", {
   settings = {

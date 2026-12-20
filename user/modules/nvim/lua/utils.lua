@@ -71,6 +71,24 @@ M.help = function(self, opts)
   vim.cmd(mode .. " help " .. opts.args)
 end
 
+---Installs a plugin from github
+---@param src string Link to github repository omitting "https://github.com/"
+---@param name? string Name for the plugin assign by the user
+M.pack_add = function(src, name)
+  name = name or ""
+
+  if name ~= "" then
+    vim.pack.add({
+      {
+        src = "https://github.com/" .. src,
+        name = name,
+      }
+    })
+  else
+    vim.pack.add({ { src = "https://github.com/" .. src } })
+  end
+end
+
 ---Uninstalls all unused plugins
 M.pack_clean = function()
   local inactive_plugins = vim.iter(vim.pack.get())

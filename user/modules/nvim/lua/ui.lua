@@ -2,12 +2,8 @@
 require("vim._core.ui2").enable()
 
 -- Colorscheme
-vim.pack.add({
-  {
-    src = "https://github.com/catppuccin/nvim",
-    name = "catppuccin",
-  }
-})
+local u = require("utils")
+u.pack_add("catppuccin/nvim", "catppuccin")
 vim.cmd.colorscheme("catppuccin-mocha")
 
 -- Status line
