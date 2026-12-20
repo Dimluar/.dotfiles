@@ -28,7 +28,7 @@ _G.git = function()
   local path = vim.fn.expand("%")
   local diff = ""
   if path ~= "" then
-    diff = vim.fn.system("git diff --numstat -- " .. path)
+    diff = vim.fn.system("git diff --numstat " .. path)
   end
 
   if diff ~= "" then
