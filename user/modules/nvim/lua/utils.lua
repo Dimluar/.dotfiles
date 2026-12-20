@@ -66,9 +66,19 @@ end
 ---Opens help with split following it's viewport mode
 ---@param self table
 ---@param opts table
-M.help = function (self, opts)
-    local mode = self.get_viewport_mode()
-    vim.cmd(mode .. " help " .. opts.args)
+M.help = function(self, opts)
+  local mode = self.get_viewport_mode()
+  vim.cmd(mode .. " help " .. opts.args)
+end
+
+---Uninstalls all unused plugins
+M.pack_clean = function()
+  local inactive_plugins = vim.iter(vim.pack.get())
+      :filter(function(x) return not x.active end)
+      :map(function(x) return x.spec.name end)
+      :totable()
+
+  vim.pack.del(inactive_plugins)
 end
 
 return M

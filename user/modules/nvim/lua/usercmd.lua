@@ -40,3 +40,10 @@ vim.api.nvim_create_user_command(
     nargs = 1,
     complete = "help",
   })
+
+vim.api.nvim_create_user_command(
+  "PackClean",
+  function() u.pack_clean() end,
+  {
+    desc = "Clean unused plugins",
+  })
