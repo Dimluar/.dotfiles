@@ -1,3 +1,7 @@
+-- Messages
+require("vim._core.ui2").enable()
+
+-- Colorscheme
 vim.pack.add({
   {
     src = "https://github.com/catppuccin/nvim",
