@@ -99,4 +99,11 @@ M.pack_clean = function()
   vim.pack.del(inactive_plugins)
 end
 
+---Opens quickfix menu after grep
+---@param opts any
+M.grep = function(opts)
+  vim.cmd("silent grep " .. opts.args)
+  vim.cmd("copen")
+end
+
 return M

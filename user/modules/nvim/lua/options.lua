@@ -76,3 +76,4 @@ vim.opt.guicursor = ""
 vim.opt.autochdir = false
 vim.opt.errorbells = false
 vim.opt.clipboard:append("unnamedplus")
+vim.opt.grepprg = "rg --vimgrep --smart-case --hidden --glob '!.git' --glob '!build'"

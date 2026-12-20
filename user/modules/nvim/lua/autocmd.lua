@@ -39,3 +39,11 @@ vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI", "BufEnter" }, {
     end
   end,
 })
+
+vim.api.nvim_create_autocmd("FileType", {
+  desc = "Open quickfix menu after selecting file",
+  pattern = "qf",
+  callback = function()
+    vim.keymap.set("n", "<cr>", "<cr><cmd>:cclose<cr>", { buffer = true, silent = true })
+  end
+})

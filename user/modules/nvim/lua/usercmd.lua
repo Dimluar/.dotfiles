@@ -47,3 +47,11 @@ vim.api.nvim_create_user_command(
   {
     desc = "Clean unused plugins",
   })
+
+vim.api.nvim_create_user_command(
+  "Grep",
+  function(opts) u.grep(opts) end,
+  {
+    desc = "Use grep to find a pattern on files",
+    nargs = 1,
+  })

@@ -13,7 +13,7 @@ map("n", "Y", "y$", "Yank to end of line")
 map("x", "<leader>p", "\"_dP", "Paste without changing clipboard")
 
 map("n", "<leader>ff", ":find ", "Find file")
-map("n", "<leader>ft", ":grep ", "Find text")
+map("n", "<leader>fg", ":Grep ", "Find text")
 map("n", "<leader>fh", ":Help ", "Find help")
 
 map("v", "<", "<gv", "Stay on visual mode after indent left")
