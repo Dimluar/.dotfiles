@@ -25,6 +25,7 @@
 
     "hyprland/workspaces": {
       "format": "{icon}",
+      "tooltip": false,
       "format-icons": {
         "1": "1",
         "2": "2",
