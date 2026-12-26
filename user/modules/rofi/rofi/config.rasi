@@ -40,7 +40,6 @@ element {
   padding:       8px 12px;
   cursor:        pointer;
   spacing:       5px;
-  border-radius: 8px;
 }
 element normal.normal {
   background-color: @normal-background;
@@ -94,7 +93,6 @@ window {
   padding:          0;
   background-color: @background;
   border:           1px;
-  border-radius:    12px;
 }
 mainbox {
   padding: 0;
