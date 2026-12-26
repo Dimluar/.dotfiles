@@ -7,9 +7,10 @@ hl.monitor({
 })
 
 -- Defaults programs
-local terminal = "kitty"
-local menu     = "rofi -show drun"
-local browser  = "librewolf"
+local terminal     = "kitty"
+local menu         = "rofi -show drun"
+local browser      = "librewolf"
+local file_manager = "kitty yazi ~"
 
 -- Autostart
 hl.on("hyprland.start", function()
@@ -150,6 +151,7 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
+hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(file_manager))
 
 -- Miscs
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())

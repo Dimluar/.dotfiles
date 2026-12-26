@@ -10,5 +10,6 @@
     ./swaync
     ./rofi
     ./hyprland
+    ./yazi
   ];
 }
